@@ -1,13 +1,18 @@
-export class Produto{
-    codigo: number;
-    descricao: string;
-    marca: string;
-    valor: number;
+import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
-    constructor(codigo: number, descricao: string, marca: string, valor: number){
-        this.codigo = codigo;
-        this.descricao = descricao;
-        this.marca = marca;
-        this.valor = valor;
-    }
+@Entity('produtos')
+export class Produto {
+
+    @PrimaryGeneratedColumn()
+    codigo!: number;
+
+    @Column({ type: 'varchar', length: 100, nullable: false })
+    descricao!: string;
+
+    @Column({ type: 'varchar', length: 50, nullable: false })
+    marca!: string;
+
+    @Column({ type: 'decimal', precision: 10, scale: 2, nullable: false })
+    valor!: number;
 }
+
